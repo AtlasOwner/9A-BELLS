@@ -47,6 +47,8 @@
         .ios-row-next { background: linear-gradient(135deg, rgba(10, 132, 255, 0.12) 0%, rgba(20, 20, 27, 0.88) 100%); border: 1px solid rgba(10, 132, 255, 0.35); }
         .spring-btn { transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, opacity 0.2s ease; }
         .spring-btn:active { transform: scale(0.94); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         .ring-progress-circle { transition: stroke-dashoffset 0.6s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.4s ease; transform: rotate(-90deg); transform-origin: 50% 50%; }
     </style>
 </head>
@@ -66,29 +68,14 @@
                 </div>
             </div>
             <div class="flex items-center gap-2">
-                <button onclick="toggleDemoBar()" id="demo-toggle-btn" class="spring-btn h-9 px-2.5 rounded-2xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/12 flex items-center gap-1 text-xs font-semibold text-white/90">
-                    <i class="ph-bold ph-play-circle text-sm text-iosgreen"></i><span>Тест</span>
-                </button>
-                <button onclick="openInstallModal()" class="spring-btn h-9 px-3 rounded-2xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/12 flex items-center gap-1.5 text-xs font-semibold text-white/90">
+                <button onclick="openInstallModal()" class="spring-btn h-9 px-3 rounded-2xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/12 flex items-center gap-1.5 text-xs font-semibold text-white/90" aria-label="Добавить на экран">
                     <i class="ph-bold ph-export text-sm text-iosblue"></i><span>На экран</span>
                 </button>
-                <button onclick="openBellsModal()" class="spring-btn w-9 h-9 rounded-2xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/12 flex items-center justify-center text-white/90">
+                <button onclick="openBellsModal()" class="spring-btn w-9 h-9 rounded-2xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/12 flex items-center justify-center text-white/90" aria-label="Все звонки">
                     <i class="ph-bold ph-bell text-base"></i>
                 </button>
             </div>
         </header>
-        <section id="demo-simulator-bar" class="hidden ios-widget rounded-2xl p-3 border border-iosgreen/30 space-y-2">
-            <div class="flex items-center justify-between px-1">
-                <span class="font-mono text-[10px] uppercase tracking-wider text-iosgreen font-bold">⚡ СИМУЛЯТОР ВРЕМЕНИ (ПН)</span>
-                <button onclick="setDemoTime(null)" class="font-mono text-[10px] text-white/60 hover:text-white underline">Сбросить в LIVE</button>
-            </div>
-            <div class="grid grid-cols-4 gap-1.5">
-                <button onclick="setDemoTime('07:52:30')" class="spring-btn py-1.5 px-2 rounded-xl bg-white/[0.07] hover:bg-white/15 font-mono text-[10px] font-semibold text-white">До 08:00</button>
-                <button onclick="setDemoTime('09:02:15')" class="spring-btn py-1.5 px-2 rounded-xl bg-emerald-500/20 border border-emerald-400/30 font-mono text-[10px] font-semibold text-emerald-200">2 урок</button>
-                <button onclick="setDemoTime('09:27:40')" class="spring-btn py-1.5 px-2 rounded-xl bg-amber-400/20 border border-amber-300/30 font-mono text-[10px] font-semibold text-amber-200">Перемена</button>
-                <button onclick="setDemoTime('15:10:00')" class="spring-btn py-1.5 px-2 rounded-xl bg-blue-500/20 border border-blue-400/30 font-mono text-[10px] font-semibold text-blue-200">После</button>
-            </div>
-        </section>
         <section id="live-activity-card" class="ios-widget rounded-[28px] p-5 relative overflow-hidden">
             <div class="flex items-center justify-between gap-2">
                 <div id="status-pill" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-semibold">
@@ -153,7 +140,7 @@
             <button onclick="setSubgroup(2)" id="sub-btn-2" class="spring-btn flex-1 py-2 px-3 rounded-xl text-xs font-semibold text-white/60 hover:text-white flex items-center justify-center gap-1.5">
                 <i class="ph-bold ph-users text-xs"></i><span>2 подгруппа</span>
             </button>
-            <button onclick="setSubgroup(0)" id="sub-btn-0" class="spring-btn py-2 px-3 rounded-xl text-xs font-semibold text-white/60 hover:text-white">
+            <button onclick="setSubgroup(0)" id="sub-btn-0" class="spring-btn py-2 px-3 rounded-xl text-xs font-semibold text-white/60 hover:text-white" title="Показать оба кабинета">
                 <span>Обе</span>
             </button>
         </section>
@@ -211,7 +198,7 @@
             <div class="mt-4 space-y-3 text-xs text-white/80">
                 <div class="p-3.5 rounded-2xl bg-white/[0.05] border border-white/10">
                     <div class="font-bold text-white flex items-center gap-2 mb-1"><i class="ph-fill ph-apple-logo text-base"></i><span>На iPhone (Safari)</span></div>
-                    <p class="text-white/60 leading-relaxed">1. Открой эту ссылку в <strong class="text-white">Safari</strong>.<br>2. Нажми кнопку <strong class="text-white">«Поделиться»</strong> (квадрат со стрелкой вверх внизу экрана).<br>3. Выбери <strong class="text-white">«На экран „Домой“»</strong> → <strong class="text-white">Добавить</strong>.</p>
+                    <p class="text-white/60 leading-relaxed">1. Открой эту ссылку в <strong class="text-white">Safari</strong>.<br>2. Нажми кнопку <strong class="text-white">«Поделиться»</strong> (квадрат со стрелкой вверх внизу экрана).<br>3. Выбери <strong class="text-white">«На экран „Домой“»</strong> → <strong class="text-white">Добавить</strong>. Появится иконка <strong class="text-white">9А</strong> как у обычного приложения!</p>
                 </div>
                 <div class="p-3.5 rounded-2xl bg-white/[0.05] border border-white/10">
                     <div class="font-bold text-white flex items-center gap-2 mb-1"><i class="ph-fill ph-android-logo text-base text-iosgreen"></i><span>На Android (Chrome)</span></div>
@@ -289,26 +276,7 @@
         };
         function loadSavedSubgroup() { try { const v = localStorage.getItem('9a_subgroup'); return v !== null ? Number(v) : 1; } catch (_) { return 1; } }
         function getTodayWeekday() { const d = new Date().getDay(); return d === 0 ? 1 : d; }
-        const state = { selectedDay: getTodayWeekday(), subgroup: loadSavedSubgroup(), demoOffsetMs: null };
-        function getCurrentTimeObj() { return state.demoOffsetMs === null ? new Date() : new Date(Date.now() + state.demoOffsetMs); }
-        function toggleDemoBar() {
-            const bar = document.getElementById('demo-simulator-bar');
-            if (!bar) return;
-            const isHidden = bar.classList.contains('hidden');
-            bar.classList.toggle('hidden', !isHidden);
-            if (isHidden && state.demoOffsetMs === null) setDemoTime('09:02:15');
-        }
-        function setDemoTime(hhmmss) {
-            if (!hhmmss) { state.demoOffsetMs = null; selectDay(getTodayWeekday()); updateLiveWidget(); return; }
-            const [h, m, s] = hhmmss.split(':').map(Number);
-            const target = new Date();
-            const currentDay = target.getDay();
-            if (currentDay === 0 || currentDay === 6) target.setDate(target.getDate() + (currentDay === 0 ? 1 : 2));
-            target.setHours(h, m, s || 0, 0);
-            state.demoOffsetMs = target.getTime() - Date.now();
-            selectDay(target.getDay());
-            updateLiveWidget();
-        }
+        const state = { selectedDay: getTodayWeekday(), subgroup: loadSavedSubgroup() };
         function selectDay(dayNum) {
             state.selectedDay = dayNum;
             const realToday = new Date().getDay();
@@ -316,7 +284,9 @@
                 const d = Number(btn.dataset.day);
                 const isSelected = d === dayNum;
                 const isRealToday = d === realToday;
-                btn.className = isSelected ? 'day-pill spring-btn py-2.5 rounded-2xl border border-white bg-white text-black text-center shadow-md' : `day-pill spring-btn py-2.5 rounded-2xl border ${isRealToday ? 'border-iosgreen/50 bg-ioscard2 text-white' : 'border-white/10 bg-ioscard text-white/75'} text-center`;
+                btn.className = isSelected
+                    ? 'day-pill spring-btn py-2.5 rounded-2xl border border-white bg-white text-black text-center shadow-md'
+                    : `day-pill spring-btn py-2.5 rounded-2xl border ${isRealToday ? 'border-iosgreen/50 bg-ioscard2 text-white' : 'border-white/10 bg-ioscard text-white/75'} text-center`;
                 const subSpan = btn.querySelector('span:last-child');
                 if (subSpan) subSpan.className = isSelected ? 'block text-[9px] text-black/60 font-semibold mt-0.5' : 'block text-[9px] text-white/45 mt-0.5';
             });
@@ -331,7 +301,9 @@
             const hrs = Math.floor(safeSec / 3600);
             const mins = Math.floor((safeSec % 3600) / 60);
             const secs = safeSec % 60;
-            return hrs > 0 ? `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}` : `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            return hrs > 0
+                ? `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`
+                : `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
         }
         function pickSubgroupPart(rawStr, subgroup) {
             if (!rawStr) return '—';
@@ -357,7 +329,7 @@
             updateLiveWidget();
         }
         function getLiveSchoolState() {
-            const now = getCurrentTimeObj();
+            const now = new Date();
             const dayIdx = now.getDay();
             const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
             if (dayIdx === 0 || dayIdx === 6) {
@@ -367,7 +339,8 @@
             const dayData = SCHEDULE_9A[dayIdx];
             const lessons = dayData.lessons;
             const firstBell = BELLS_SHIFT_1[0];
-            const lastBell = BELLS_SHIFT_1.find(b => b.num === lessons[lessons.length - 1].num);
+            const lastLessonObj = lessons[lessons.length - 1];
+            const lastBell = BELLS_SHIFT_1.find(b => b.num === lastLessonObj.num);
             const firstStartSec = timeToSeconds(firstBell.start);
             const lastEndSec = timeToSeconds(lastBell.end);
             if (nowSec < firstStartSec) {
@@ -414,11 +387,14 @@
         }
         let lastRenderedHighlightKey = '';
         function updateLiveWidget() {
-            const now = getCurrentTimeObj();
+            const now = new Date();
             const months = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
             const daysFull = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
+            const tzOffsetHours = Math.round(-now.getTimezoneOffset() / 60);
+            const tzTagEl = document.getElementById('live-tz-tag');
+            if (tzTagEl) tzTagEl.textContent = `UTC${tzOffsetHours >= 0 ? '+' : ''}${tzOffsetHours}`;
             document.getElementById('live-date-label').textContent = `${daysFull[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]}`;
-            document.getElementById('live-clock').textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}` + (state.demoOffsetMs !== null ? ' • ТЕСТ' : '');
+            document.getElementById('live-clock').textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
             const info = getLiveSchoolState();
             if (!info) return;
             const orb = document.getElementById('orb-primary');
@@ -474,7 +450,7 @@
         }
         function renderDaySchedule(liveInfoOverride) {
             const liveInfo = liveInfoOverride || getLiveSchoolState();
-            const simNow = getCurrentTimeObj();
+            const simNow = new Date();
             const isViewingToday = state.selectedDay === simNow.getDay();
             const dayObj = SCHEDULE_9A[state.selectedDay] || SCHEDULE_9A[1];
             document.getElementById('day-heading').textContent = dayObj.name;
@@ -521,7 +497,13 @@
             lbl.textContent = 'Ссылка скопирована!';
             setTimeout(() => { lbl.textContent = 'Скинуть классу'; }, 2000);
         }
-        document.addEventListener('DOMContentLoaded', () => { setSubgroup(state.subgroup); selectDay(state.selectedDay); updateLiveWidget(); setInterval(updateLiveWidget, 1000); });
+        document.addEventListener('DOMContentLoaded', () => {
+            setSubgroup(state.subgroup);
+            selectDay(state.selectedDay);
+            updateLiveWidget();
+            setInterval(updateLiveWidget, 1000);
+            document.addEventListener('visibilitychange', () => { if (!document.hidden) updateLiveWidget(); });
+        });
     </script>
 </body>
 </html>
